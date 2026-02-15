@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ҮКУП — улуттук программа | расмий сайт</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ---------- RESET & VARIABLES ---------- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --deep-burgundy: #a5272a;
+      --gold-leaf: #be8c4b;
+      --charcoal: #1c1e24;
+      --graphite: #2b2f3b;
+      --snow: #f4f2ef;
+      --cloud: #ffffff;
+      --ash: #d8d4cd;
+      --slate: #5a5e6b;
+      --shadow-sm: 0 15px 35px -12px rgba(0,0,0,0.25);
+      --shadow-hover: 0 30px 50px -20px rgba(0,0,0,0.35);
+      --transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    body {
+      font-family: 'Manrope', sans-serif;
+      background-color: var(--snow);
+      color: var(--charcoal);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .accent-font {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* ---------- TICKER ---------- */
+    .ticker-bar {
+      background: var(--deep-burgundy);
+      color: #fff;
+      padding: 8px 0;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      border-bottom: 1px solid rgba(255,215,0,0.2);
+      text-transform: uppercase;
+    }
+    .ticker-inner { display: flex; align-items: center; overflow: hidden; }
+    .ticker-label {
+      background: var(--charcoal);
+      color: var(--gold-leaf);
+      font-weight: 700;
+      font-size: 11px;
+      padding: 4px 18px;
+      margin-right: 30px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ticker-scroll { flex: 1; overflow: hidden; min-width: 0; }
+    .ticker-text {
+      display: inline-block;
+      white-space: nowrap;
+      animation: ticker 32s linear infinite;
+      padding-left: 100%;
+    }
+    @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+
+    /* ---------- MASTHEAD ---------- */
+    .masthead { background: var(--cloud); border-bottom: 1px solid var(--ash); }
+    .masthead-inner {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 24px 0;
+      gap: 20px;
+    }
+    .masthead-meta {
+      font-size: 11px; font-weight: 500; color: var(--slate); letter-spacing: 1.2px;
+      text-transform: uppercase; line-height: 1.6;
+    }
+    .masthead-meta span { color: var(--deep-burgundy); font-weight: 600; }
+    .masthead-logo { text-align: center; }
+    .logo-acronym {
+      font-size: 58px; font-weight: 800; color: var(--charcoal);
+      line-height: 1; letter-spacing: -2px; display: block;
+    }
+    .logo-line {
+      width: 100%; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-leaf), transparent);
+      margin: 8px 0 7px;
+    }
+    .logo-subtitle {
+      font-size: 10px; font-weight: 600; letter-spacing: 3.5px;
+      color: var(--slate); text-transform: uppercase;
+    }
+    .masthead-partners {
+      text-align: right; font-size: 10px; font-weight: 600; color: var(--slate);
+      letter-spacing: 1.2px; text-transform: uppercase;
+    }
+    .partner-badge {
+      display: inline-block; border: 1px solid var(--ash); padding: 4px 14px;
+      margin-top: 6px; color: var(--deep-burgundy); font-size: 9px;
+      background: rgba(165,39,42,0.02);
+    }
+
+    /* ---------- NAVIGATION ---------- */
+    nav {
+      background: var(--cloud);
+      border-bottom: 1px solid var(--ash);
+      position: sticky; top: 0; z-index: 90;
+      backdrop-filter: blur(6px);
+      background: rgba(255,255,255,0.9);
+    }
+    .nav-inner {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 0;
+      flex-wrap: wrap;
+    }
+    .nav-inner a {
+      font-size: 13px; font-weight: 600; letter-spacing: 1px;
+      color: var(--charcoal); text-decoration: none; padding: 16px 22px;
+      border-bottom: 2px solid transparent; transition: var(--transition);
+      white-space: nowrap;
+    }
+    .nav-inner a:hover { border-bottom-color: var(--gold-leaf); color: var(--deep-burgundy); }
+    .nav-inner a.active { border-bottom-color: var(--deep-burgundy); color: var(--deep-burgundy); }
+
+    /* ---------- HERO ---------- */
+    .hero { background: var(--cloud); position: relative; overflow: hidden; }
+    .hero::after {
+      content: ''; position: absolute; top: -20%; right: -5%; width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(190,140,75,0.03) 0%, transparent 70%);
+      pointer-events: none; border-radius: 50%;
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 60px;
+      align-items: start;
+      padding: 60px 0 70px;
+    }
+    .hero-eyebrow {
+      font-size: 11px; font-weight: 600; letter-spacing: 3.5px; text-transform: uppercase;
+      color: var(--deep-burgundy); margin-bottom: 20px; display: flex; align-items: center; gap: 15px;
+    }
+    .hero-eyebrow::before { content: ''; width: 40px; height: 2px; background: var(--gold-leaf); }
+    .hero-title {
+      font-size: 60px; font-weight: 800; line-height: 1.0; color: var(--charcoal);
+      margin-bottom: 20px; letter-spacing: -2px;
+    }
+    .hero-title em { font-style: italic; color: var(--deep-burgundy); }
+    .hero-deck {
+      font-size: 18px; line-height: 1.6; color: var(--slate); max-width: 550px;
+      border-left: 3px solid var(--gold-leaf); padding-left: 25px; margin-bottom: 45px;
+    }
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 2px;
+      background: var(--ash); border: 1px solid var(--ash);
+    }
+    .stat-box { background: var(--cloud); padding: 22px 15px; text-align: center; }
+    .stat-number { font-size: 34px; font-weight: 800; color: var(--deep-burgundy); line-height: 1; }
+    .stat-label { font-size: 10px; font-weight: 600; letter-spacing: 1px; color: var(--slate); margin-top: 8px; }
+    /* sidebar */
+    .hero-sidebar { display: flex; flex-direction: column; gap: 25px; }
+    .sidebar-card {
+      background: var(--charcoal); padding: 30px; border-radius: 4px;
+      box-shadow: var(--shadow-sm); transition: var(--transition);
+    }
+    .sidebar-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+    .sidebar-card-label {
+      font-size: 9px; font-weight: 700; letter-spacing: 2px; color: var(--gold-leaf);
+      text-transform: uppercase; display: flex; align-items: center; gap: 8px; margin-bottom: 15px;
+    }
+    .sidebar-card-label svg { stroke: var(--gold-leaf); width: 18px; height: 18px; }
+    .sidebar-card-title { font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .sidebar-card-body { font-size: 14px; color: #b0b3bb; line-height: 1.6; }
+    .quote-block {
+      background: #fff; border: 1px solid var(--ash); padding: 30px;
+      box-shadow: 0 8px 20px -12px rgba(0,0,0,0.15);
+    }
+    .quote-mark { font-size: 70px; color: var(--gold-leaf); line-height: 0.5; opacity: 0.3; }
+    .quote-text { font-style: italic; font-size: 15px; color: var(--charcoal); margin-bottom: 15px; }
+    .quote-attr { font-size: 10px; font-weight: 600; color: var(--deep-burgundy); letter-spacing: 1.5px; }
+
+    /* ---------- DIVIDER ---------- */
+    .section-divider {
+      display: flex; align-items: center; gap: 20px; padding: 40px 0 20px;
+    }
+    .section-divider-line { flex: 1; height: 1px; background: var(--ash); }
+    .section-divider-title {
+      font-size: 11px; font-weight: 600; letter-spacing: 4px; color: var(--slate);
+      text-transform: uppercase; white-space: nowrap;
+    }
+
+    /* ---------- OBJECTIVES ---------- */
+    .three-col {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--ash);
+      border: 1px solid var(--ash);
+    }
+    .col-card {
+      background: var(--cloud); padding: 40px 35px; transition: var(--transition);
+    }
+    .col-card:hover { background: #fcf9f6; }
+    .col-number { font-size: 11px; font-weight: 700; color: var(--deep-burgundy); letter-spacing: 2px; }
+    .col-svg-icon {
+      width: 60px; height: 60px; background: rgba(165,39,42,0.04); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; margin: 20px 0 20px;
+      border: 1px solid rgba(190,140,75,0.2);
+    }
+    .col-svg-icon svg { width: 30px; height: 30px; stroke: var(--deep-burgundy); }
+    .col-title { font-size: 20px; font-weight: 700; margin-bottom: 14px; color: var(--charcoal); }
+    .col-body { font-size: 14px; color: var(--slate); line-height: 1.7; }
+
+    /* ---------- BENEFICIARIES ---------- */
+    .beneficiary-section { background: #fff; border-top: 1px solid var(--ash); border-bottom: 1px solid var(--ash); padding: 50px 0; }
+    .bene-grid {
+      display: grid; grid-template-columns: repeat(2,1fr); gap: 1px;
+      background: var(--ash); border: 1px solid var(--ash);
+    }
+    .bene-card {
+      background: white; padding: 32px 30px; display: flex; gap: 18px; align-items: flex-start;
+      transition: background 0.2s;
+    }
+    .bene-card:hover { background: #fefcf9; }
+    .bene-svg-icon {
+      width: 56px; height: 56px; background: var(--charcoal); border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      box-shadow: 0 6px 12px -6px rgba(0,0,0,0.25);
+    }
+    .bene-svg-icon svg { width: 32px; height: 32px; stroke: var(--gold-leaf); }
+    .bene-title { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .bene-desc { font-size: 13.5px; color: var(--slate); line-height: 1.7; }
+
+    /* ---------- PHOTO GALLERY ---------- */
+    .photo-section {
+      background: var(--snow);
+      padding: 60px 0;
+      border-bottom: 1px solid var(--ash);
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 25px;
+      margin-top: 30px;
+    }
+    .photo-card {
+      background: #fff;
+      border: 1px solid var(--ash);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      text-align: center;
+      padding-bottom: 15px;
+    }
+    .photo-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--gold-leaf);
+    }
+    /* === STYLES POUR LES IMAGES === */
+    .photo-img {
+      width: 100%;           /* L'image prend toute la largeur de la carte */
+      aspect-ratio: 1 / 1;   /* Force un rapport hauteur/largeur de 1:1 (carré) */
+      object-fit: cover;     /* L'image remplit le cadre sans être déformée, elle sera recadrée si nécessaire */
+      display: block;        /* Évite un petit espace sous l'image */
+      border-bottom: 1px solid var(--ash); /* Ligne de séparation légère */
+      background-color: #f0ede8; /* Couleur de fond au cas où l'image est transparente ou en cours de chargement */
+    }
+    /* ============================ */
+    .photo-name {
+      font-weight: 700;
+      font-size: 15px;
+      margin: 12px 0 4px;
+      color: var(--charcoal);
+    }
+    .photo-proof {
+      font-size: 11px;
+      color: var(--gold-leaf);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: rgba(190,140,75,0.1);
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 30px;
+    }
+    .photo-card p {
+      font-size: 12px;
+      color: var(--slate);
+      margin: 8px 0 0;
+      padding: 0 10px;
+    }
+
+    /* ---------- ROADMAP ---------- */
+    .roadmap-steps {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 30px; margin-top: 20px;
+    }
+    .step { text-align: center; position: relative; padding: 0 15px; }
+    .step-dot {
+      width: 70px; height: 70px; border-radius: 50%; background: var(--charcoal);
+      border: 3px solid var(--gold-leaf); display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 30px; font-size: 26px; font-weight: 800; color: var(--gold-leaf);
+    }
+    .step-phase { font-size: 10px; font-weight: 600; letter-spacing: 2px; color: var(--deep-burgundy); margin-bottom: 12px; }
+    .step-title { font-size: 21px; font-weight: 700; color: var(--charcoal); margin-bottom: 12px; }
+    .step-body { font-size: 14px; color: var(--slate); line-height: 1.7; }
+
+    /* ---------- FINANCE ---------- */
+    .finance-section { background: var(--charcoal); padding: 70px 0; border-top: 3px solid var(--gold-leaf); }
+    .finance-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    .section-label { font-size: 10px; font-weight: 700; letter-spacing: 3px; color: var(--gold-leaf); margin-bottom: 20px; }
+    .finance-title { font-size: 48px; font-weight: 800; color: #fff; line-height: 1.1; margin-bottom: 20px; }
+    .finance-desc { font-size: 16px; color: #a8aab3; }
+    .finance-table { background: #262b37; border-radius: 8px; overflow: hidden; }
+    .finance-row { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid #3a3f4b; }
+    .finance-row:last-child { border-bottom: none; }
+    .finance-row.header { background: #1e222c; }
+    .finance-cell { padding: 18px 25px; font-size: 14px; color: #cbd0da; border-right: 1px solid #3a3f4b; }
+    .finance-cell:last-child { border-right: none; }
+    .finance-row.header .finance-cell { font-size: 10px; font-weight: 600; color: var(--gold-leaf); letter-spacing: 1px; }
+    .finance-cell strong { color: #fff; font-weight: 600; }
+    .finance-cell.highlight { color: var(--gold-leaf); font-weight: 600; }
+    .finance-row:last-child .finance-cell:last-child { font-size: 20px; color: var(--gold-leaf); }
+
+    /* ---------- PROCESS ---------- */
+    .process-section { display: grid; grid-template-columns: 1fr 380px; gap: 60px; align-items: start; padding: 70px 0; }
+    .process-label { font-size: 10px; font-weight: 600; letter-spacing: 2.5px; color: var(--deep-burgundy); }
+    .process-title { font-size: 44px; font-weight: 800; line-height: 1.1; margin: 12px 0 18px; }
+    .process-intro { font-size: 16px; color: var(--slate); margin-bottom: 40px; }
+    .process-step-item {
+      display: flex; gap: 25px; align-items: flex-start; padding: 24px 0;
+      border-bottom: 1px solid var(--ash);
+    }
+    .process-step-item:first-child { padding-top: 0; }
+    .step-num { font-size: 42px; font-weight: 800; color: var(--ash); line-height: 0.9; width: 55px; flex-shrink: 0; }
+    .step-info-title { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+    .step-info-body { color: var(--slate); font-size: 14px; }
+    .process-right {
+      background: #fff; border: 1px solid var(--ash); padding: 35px;
+      border-radius: 8px; box-shadow: var(--shadow-sm); position: sticky; top: 100px;
+    }
+    .process-right-title { font-size: 22px; margin-bottom: 6px; }
+    .process-right-sub { font-size: 10px; font-weight: 500; color: var(--slate); border-bottom: 1px solid var(--ash); padding-bottom: 20px; margin-bottom: 20px; }
+    .cta-item {
+      display: flex; align-items: center; gap: 15px; padding: 14px 0;
+      border-bottom: 1px solid var(--ash); text-decoration: none; color: inherit;
+      transition: gap 0.2s;
+    }
+    .cta-item:hover { gap: 22px; }
+    .cta-arrow {
+      width: 40px; height: 40px; border-radius: 50%; background: var(--deep-burgundy);
+      display: flex; align-items: center; justify-content: center; color: #fff; font-size: 16px;
+      flex-shrink: 0;
+    }
+    .cta-text-title { font-weight: 700; font-size: 14px; }
+    .cta-text-sub { font-size: 11px; color: var(--slate); }
+    .deadline-box {
+      background: var(--charcoal); color: #fff; padding: 18px 20px; margin-top: 30px;
+      display: flex; gap: 15px; align-items: center; border-radius: 6px;
+    }
+    .deadline-text { font-size: 12px; color: #b0b3bb; }
+    .deadline-text strong { color: var(--gold-leaf); display: block; font-size: 14px; }
+
+    /* ---------- FOOTER ---------- */
+    footer { background: var(--charcoal); border-top: 3px solid var(--gold-leaf); padding: 60px 0 30px; }
+    .footer-top-row {
+      display: grid; grid-template-columns: 120px 1.8fr 1fr 1fr; gap: 40px;
+      border-bottom: 1px solid #3d414e; padding-bottom: 40px; margin-bottom: 25px;
+    }
+    .un-logo-box {
+      width: 100px; height: 100px; border: 2px solid #3d414e; border-radius: 50%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: border-color 0.2s; background: rgba(255,255,255,0.02);
+    }
+    .un-logo-box:hover { border-color: var(--gold-leaf); }
+    .un-logo-box svg { width: 50px; height: 50px; stroke: #7f8595; }
+    .un-logo-hint { font-size: 8px; font-weight: 600; color: #7f8595; text-align: center; margin-top: 8px; }
+    .footer-brand .footer-logo-text { font-size: 32px; font-weight: 800; color: #fff; display: block; margin-bottom: 10px; }
+    .footer-brand p { font-size: 13px; color: #9298a5; max-width: 260px; }
+    .footer-col-title { font-size: 10px; font-weight: 700; letter-spacing: 1.8px; color: var(--gold-leaf); margin-bottom: 16px; text-transform: uppercase; }
+    .footer-col a { display: block; font-size: 13px; color: #9298a5; text-decoration: none; padding: 6px 0; border-bottom: 1px solid #363b47; transition: color 0.2s; }
+    .footer-col a:hover { color: #fff; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .footer-bottom p { font-size: 11px; color: #5f6572; }
+    .footer-flags { font-size: 24px; }
+
+    /* ---------- ANIMATIONS ---------- */
+    .fade-up { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* =====================================================
+       RESPONSIVE — TABLETTE (max-width: 1024px)
+    ===================================================== */
+    @media (max-width: 1024px) {
+      .container { padding: 0 28px; }
+
+      /* Masthead */
+      .masthead-inner { grid-template-columns: 1fr auto 1fr; gap: 12px; }
+      .logo-acronym { font-size: 44px; }
+      .masthead-meta, .masthead-partners { font-size: 10px; }
+
+      /* Hero */
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; padding: 40px 0 50px; }
+      .hero-sidebar { flex-direction: row; }
+      .hero-title { font-size: 48px; }
+      .hero-deck { font-size: 16px; }
+
+      /* Objectives */
+      .three-col { grid-template-columns: repeat(2, 1fr); }
+      .three-col .col-card:last-child { grid-column: 1 / -1; }
+
+      /* Beneficiaries */
+      .bene-grid { grid-template-columns: 1fr; }
+
+      /* Photo grid */
+      .photo-grid { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+
+      /* Roadmap */
+      .roadmap-steps { grid-template-columns: 1fr; gap: 20px; }
+      .step { display: flex; align-items: flex-start; gap: 20px; text-align: left; }
+      .step-dot { margin: 0; flex-shrink: 0; width: 56px; height: 56px; font-size: 20px; }
+
+      /* Finance */
+      .finance-inner { grid-template-columns: 1fr; gap: 40px; }
+      .finance-title { font-size: 36px; }
+
+      /* Process */
+      .process-section { grid-template-columns: 1fr; gap: 40px; }
+      .process-right { position: static; }
+      .process-title { font-size: 36px; }
+
+      /* Footer */
+      .footer-top-row { grid-template-columns: 1fr 1fr; gap: 30px; }
+      .un-logo-zone { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+
+    /* =====================================================
+       RESPONSIVE — MOBILE LARGE (max-width: 768px)
+    ===================================================== */
+    @media (max-width: 768px) {
+      .container { padding: 0 20px; }
+
+      /* Ticker */
+      .ticker-label { padding: 4px 12px; margin-right: 16px; }
+
+      /* Masthead */
+      .masthead-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 20px 0;
+        gap: 16px;
+      }
+      .masthead-meta { display: none; }
+      .masthead-partners { text-align: center; }
+      .logo-acronym { font-size: 52px; }
+      .logo-subtitle { letter-spacing: 2px; font-size: 9px; }
+
+      /* Nav */
+      .nav-inner { gap: 0; justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+      .nav-inner::-webkit-scrollbar { display: none; }
+      .nav-inner a { padding: 14px 16px; font-size: 12px; letter-spacing: 0.5px; }
+
+      /* Hero */
+      .hero-inner { grid-template-columns: 1fr; padding: 30px 0 40px; gap: 30px; }
+      .hero-title { font-size: 38px; letter-spacing: -1px; }
+      .hero-deck { font-size: 15px; margin-bottom: 30px; padding-left: 16px; }
+      .hero-stats { grid-template-columns: repeat(3,1fr); }
+      .stat-number { font-size: 26px; }
+      .hero-sidebar { flex-direction: column; }
+      .sidebar-card { padding: 22px; }
+      .sidebar-card-title { font-size: 18px; }
+
+      /* Section divider */
+      .section-divider { padding: 28px 0 14px; }
+
+      /* Objectives */
+      .three-col { grid-template-columns: 1fr; }
+      .three-col .col-card:last-child { grid-column: auto; }
+      .col-card { padding: 28px 24px; }
+
+      /* Beneficiaries */
+      .beneficiary-section { padding: 30px 0; }
+      .bene-card { padding: 22px 16px; flex-direction: row; gap: 14px; }
+      .bene-svg-icon { width: 48px; height: 48px; border-radius: 10px; }
+      .bene-svg-icon svg { width: 26px; height: 26px; }
+
+      /* Photo grid */
+      .photo-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .photo-name { font-size: 13px; }
+      .photo-card p { font-size: 11px; }
+
+      /* Roadmap */
+      .roadmap-steps { grid-template-columns: 1fr; gap: 16px; }
+      .step { text-align: left; display: flex; align-items: flex-start; gap: 16px; }
+      .step-dot { width: 50px; height: 50px; font-size: 18px; margin: 0; flex-shrink: 0; }
+      .step-title { font-size: 18px; }
+
+      /* Finance */
+      .finance-section { padding: 45px 0; }
+      .finance-inner { grid-template-columns: 1fr; gap: 30px; }
+      .finance-title { font-size: 30px; }
+      .finance-cell { padding: 14px 16px; font-size: 13px; }
+
+      /* Process */
+      .process-section { padding: 40px 0; grid-template-columns: 1fr; gap: 30px; }
+      .process-title { font-size: 30px; }
+      .process-right { padding: 24px; position: static; }
+      .step-num { font-size: 34px; width: 45px; }
+
+      /* Footer */
+      .footer-top-row { grid-template-columns: 1fr; gap: 24px; }
+      .un-logo-zone { flex-direction: row; align-items: center; gap: 14px; }
+      .footer-brand { grid-column: auto; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* =====================================================
+       RESPONSIVE — MOBILE SMALL (max-width: 480px)
+    ===================================================== */
+    @media (max-width: 480px) {
+      .container { padding: 0 16px; }
+
+      /* Masthead */
+      .logo-acronym { font-size: 42px; }
+
+      /* Hero */
+      .hero-title { font-size: 30px; letter-spacing: -0.5px; }
+      .hero-deck { font-size: 14px; }
+      .hero-stats { grid-template-columns: 1fr; gap: 2px; }
+      .stat-box { padding: 16px 12px; display: flex; justify-content: space-between; align-items: center; }
+      .stat-number { font-size: 28px; }
+      .stat-label { margin-top: 0; text-align: right; max-width: 120px; }
+
+      /* Photo grid */
+      .photo-grid { grid-template-columns: 1fr; gap: 12px; }
+
+      /* Finance */
+      .finance-title { font-size: 26px; }
+      .finance-row { grid-template-columns: 1fr; }
+      .finance-cell { border-right: none; border-bottom: 1px solid #3a3f4b; }
+      .finance-cell:last-child { border-bottom: none; }
+      .finance-row.header { display: none; }
+
+      /* Process */
+      .process-title { font-size: 26px; }
+      .deadline-box { flex-direction: column; align-items: flex-start; gap: 10px; }
+
+      /* Nav */
+      .nav-inner a { padding: 12px 12px; font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+  <div class="ticker-inner container">
+    <span class="ticker-label">⚡ жаңы</span>
+    <div class="ticker-scroll">
+      <span class="ticker-text">ҮКУП расмий ишке кирди — арыздар кабыл алынууда • 50 млн АКШ доллары • 15 жумушчу күн • e-Social порталы • БУУ жана КР биргелешкен демилгеси •</span>
+    </div>
+  </div>
+</div>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="container masthead-inner">
+    <div class="masthead-meta"><span>Расмий маалымат</span><br>Кыргыз Республикасы<br>Февраль 2025</div>
+    <div class="masthead-logo">
+      <span class="logo-acronym"> <img src="téléchargement.jpeg" alt=""><br><br>IҮКУП</span>
+      <div class="logo-line"></div>
+      <div class="logo-subtitle">Үй-бүлөлөрдү Колдоонун Улуттук Программасы</div>
+    </div>
+    <div class="masthead-partners">Өнөктөштөр<br><span class="partner-badge">🌐 БУУ / UN</span><br><span class="partner-badge">🇰🇬 МЭМ КР</span></div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <div class="container nav-inner">
+    <a href="#about" class="active">Программа</a>
+    <a href="#beneficiaries">Алуучулар</a>
+    <a href="#photo">Күбөлүктөр</a>
+    <a href="#finance">Каржылоо</a>
+    <a href="#roadmap">Жол картасы</a>
+    <a href="#process">Кайрылуу</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="about">
+  <div class="container hero-inner">
+    <div class="hero-main">
+      <div class="hero-eyebrow">Расмий жарыялоо</div>
+      <h1 class="hero-title">Ар-намыс<br><em>жаңыланган</em><br>умтулуу</h1>
+      <p class="hero-deck">Дүйнөлүк экономикалык туруксуздук шартында, Кыргызстан БУУ менен биргеликте эң аялуу үй-бүлөлөргө жардам колун сунат.</p>
+      <div class="hero-stats">
+        <div class="stat-box"><span class="stat-number">$50M</span><span class="stat-label">Жалпы бюджет</span></div>
+        <div class="stat-box"><span class="stat-number">20M</span><span class="stat-label">Макс. сом</span></div>
+        <div class="stat-box"><span class="stat-number">15</span><span class="stat-label">Жумушчу күн</span></div>
+      </div>
+    </div>
+    <div class="hero-sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-card-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M3 10l9-5 9 5"/></svg> Максат</div>
+        <div class="sidebar-card-title">Кыргыз үй-бүлөлөрүнүн туруктуулугун калыбына келтирүү</div>
+        <div class="sidebar-card-body">Шашылыш муктаждыктардан тартып, туруктуу инвестицияларга чейин комплекстүү жол.</div>
+      </div>
+      <div class="quote-block">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">Биз жөн эле акча бөлбөйбүз, биз кыргыз элинин келечегине инвестиция салабыз.</p>
+        <div class="quote-attr">— БУУнун Кыргызстандагы өкүлү</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OBJECTIVES -->
+<div class="container section-divider"><span class="section-divider-line"></span><span class="section-divider-title">Негизги максаттар</span><span class="section-divider-line"></span></div>
+<section class="container fade-up">
+  <div class="three-col">
+    <div class="col-card"><span class="col-number">01</span><div class="col-svg-icon"><svg viewBox="0 0 24 24"><path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7z"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></div><h3 class="col-title">Шашылыш муктаждыктар</h3><p class="col-body">Тамак-аш, жылуулук, шашылыш дарылануу үчүн тез арада колдоо.</p></div>
+    <div class="col-card"><span class="col-number">02</span><div class="col-svg-icon"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/></svg></div><h3 class="col-title">Жакырчылыктын циклын үзүү</h3><p class="col-body">Балдардын билим алуусу жана ден соолугуна инвестиция.</p></div>
+    <div class="col-card"><span class="col-number">03</span><div class="col-svg-icon"><svg viewBox="0 0 24 24"><path d="M6 2h12l2 6H4L6 2z"/><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M9 21v-7h6v7"/></svg></div><h3 class="col-title">Жергиликтүү экономика</h3><p class="col-body">Чакан бизнести жана кол өнөрчүлөрдү колдоо.</p></div>
+  </div>
+</section>
+
+<!-- BENEFICIARIES -->
+<section class="beneficiary-section" id="beneficiaries">
+  <div class="container section-divider"><span class="section-divider-line"></span><span class="section-divider-title">Кимдер жардам алат?</span><span class="section-divider-line"></span></div>
+  <div class="container bene-grid fade-up">
+    <div class="bene-card"><div class="bene-svg-icon"><svg viewBox="0 0 24 24"><path d="M12 2c0 6-6 8-6 14a6 6 0 0012 0c0-6-6-8-6-14z"/></svg></div><div><h3 class="bene-title">Энергетикалык аялуу</h3><p class="bene-desc">Кышкы жылуулук төлөмдөрүн көтөрө албагандар.</p></div></div>
+    <div class="bene-card"><div class="bene-svg-icon"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><div><h3 class="bene-title">Жумушсуз жаштар</h3><p class="bene-desc">18–28 жаш, кесиптик окуу менен коштолот.</p></div></div>
+    <div class="bene-card"><div class="bene-svg-icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="5" r="2.5"/><path d="M5 21v-5a3 3 0 016 0v5"/></svg></div><div><h3 class="bene-title">Жалгыз бой ата-эне</h3><p class="bene-desc">Балдарды багуу жана окуу мүмкүнчүлүгү.</p></div></div>
+    <div class="bene-card"><div class="bene-svg-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="4" r="2"/><path d="M10 10h4l2 5h-3l1 5H10l1-5H8l2-5z"/></svg></div><div><h3 class="bene-title">Ден соолугу чектелүү адамдар</h3><p class="bene-desc">Үйдү ыңгайлаштыруу, дары-дармек.</p></div></div>
+    <div class="bene-card"><div class="bene-svg-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><path d="M9 21v-6a3 3 0 016 0v6"/><line x1="7" y1="12" x2="5" y2="21"/></svg></div><div><h3 class="bene-title">Пенсиясы төмөн карыялар</h3><p class="bene-desc">Кошумча киреше толуктоо.</p></div></div>
+    <div class="bene-card"><div class="bene-svg-icon"><svg viewBox="0 0 24 24"><polygon points="3 20 9 4 15 14 18 10 21 20"/><line x1="3" y1="20" x2="21" y2="20"/></svg></div><div><h3 class="bene-title">Тоолуу аймактар</h3><p class="bene-desc">Нарын, Талас, Баткен үчүн жогорулатылган жардам.</p></div></div>
+  </div>
+</section>
+
+<!-- PHOTO SECTION -->
+<section class="photo-section" id="photo">
+  <div class="container">
+    <div class="section-divider">
+      <span class="section-divider-line"></span>
+      <span class="section-divider-title">Алуучулардын күбөлүктөрү</span>
+      <span class="section-divider-line"></span>
+    </div>
+
+    <p style="text-align:center;margin-bottom:20px;color:var(--slate);max-width:700px;margin:auto;">
+      Төмөндө программанын алкагында жардам алган адамдардын сүрөттөрү жана алардын күбөлүктөрү орун алат.
+    </p>
+
+    <div class="photo-grid fade-up">
+
+      <!-- PHOTO 1 : extension et style corrigés -->
+      <div class="photo-card">
+        <img src="1.JPG" alt="Photo 1" class="photo-img">
+        <div class="photo-name">Photo 1</div>
+        <div class="photo-proof">✅ күбөлүк № 001</div>
+        <p>«ҮКУП аркасында үйүмө жылуулук келди»</p>
+      </div>
+
+      <!-- PHOTO 2 -->
+      <div class="photo-card">
+        <img src="2.JPG" alt="Photo 2" class="photo-img">
+        <div class="photo-name">Photo 2</div>
+        <div class="photo-proof">✅ күбөлүк № 017</div>
+        <p>«Балдарым эми мектепке бара алат»</p>
+      </div>
+
+      <!-- PHOTO 3 -->
+      <div class="photo-card">
+        <img src="3.JPG" alt="Photo 3" class="photo-img">
+        <div class="photo-name">Photo 3</div>
+        <div class="photo-proof">✅ күбөлүк № 024</div>
+        <p>«Өз ишканамды ачтым»</p>
+      </div>
+
+      <!-- PHOTO 4 -->
+      <div class="photo-card">
+        <img src="4.JPG" alt="Photo 4" class="photo-img">
+        <div class="photo-name">Photo 4</div>
+        <div class="photo-proof">✅ күбөлүк № 036</div>
+        <p>«Алыскы айылда жылуулук»</p>
+      </div>
+
+      <!-- PHOTO 5 -->
+      <div class="photo-card">
+        <img src="5.JPG" alt="Photo 5" class="photo-img">
+        <div class="photo-name">Photo 5</div>
+        <div class="photo-proof">✅ күбөлүк № 042</div>
+        <p>«Үй-бүлөбүздүн таянычы»</p>
+      </div>
+
+      <!-- PHOTO 6 -->
+      <div class="photo-card">
+        <img src="6.JPG" alt="Photo 6" class="photo-img">
+        <div class="photo-name">Photo 6</div>
+        <div class="photo-proof">✅ күбөлүк № 058</div>
+        <p>«Кесиптик окууга жолдомо алдым»</p>
+      </div>
+
+      <!-- PHOTO 7 -->
+      <div class="photo-card">
+        <img src="7.JPG" alt="Photo 7" class="photo-img">
+        <div class="photo-name">Photo 7</div>
+        <div class="photo-proof">✅ күбөлүк № 063</div>
+        <p>«Баламдын дарылануусуна жетиштик»</p>
+      </div>
+
+      <!-- PHOTO 8 -->
+      <div class="photo-card">
+        <img src="8.JPG" alt="Photo 8" class="photo-img">
+        <div class="photo-name">Photo 8</div>
+        <div class="photo-proof">✅ күбөлүк № 077</div>
+        <p>«Үйүбүздү жылыттык»</p>
+      </div>
+
+      <!-- PHOTO 9 -->
+      <div class="photo-card">
+        <img src="9.JPG" alt="Photo 9" class="photo-img">
+        <div class="photo-name">Photo 9</div>
+        <div class="photo-proof">✅ күбөлүк № 081</div>
+        <p>«Жалгыз бой энеме колдоо»</p>
+      </div>
+
+      <!-- PHOTO 10 -->
+      <div class="photo-card">
+        <img src="10.JPG" alt="Photo 10" class="photo-img">
+        <div class="photo-name">Photo 10</div>
+        <div class="photo-proof">✅ күбөлүк № 099</div>
+        <p>«Мал чарбасын баштадым»</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<div class="container section-divider"><span class="section-divider-line"></span><span class="section-divider-title">Интеграциялык жол картасы</span><span class="section-divider-line"></span></div>
+<section class="container fade-up" id="roadmap">
+  <div class="roadmap-steps">
+    <div class="step"><div class="step-dot">1</div><div><div class="step-phase">Биринчи этап</div><h3 class="step-title">Шашылыш жардам</h3><p class="step-body">Биринчи бөлүк тез арада төлөнөт.</p></div></div>
+    <div class="step"><div class="step-dot">2</div><div><div class="step-phase">Экинчи этап</div><h3 class="step-title">Социалдык колдоо</h3><p class="step-body">Үй-бүлөлүк план, окуу курстары.</p></div></div>
+    <div class="step"><div class="step-dot">3</div><div><div class="step-phase">Үчүнчү этап</div><h3 class="step-title">Туруктуу инвестиция</h3><p class="step-body">20 млн сомго чейин ишкана ачуу.</p></div></div>
+  </div>
+</section>
+
+<!-- FINANCE -->
+<section class="finance-section" id="finance">
+  <div class="container finance-inner">
+    <div><span class="section-label">Каржылык жардам</span><h2 class="finance-title">Жардамдын көлөмү жана критерийлери</h2><p class="finance-desc">Ар бир алуучуга аялуулук көрсөткүчүнө жараша сумма белгиленет.</p></div>
+    <div class="finance-table fade-up">
+      <div class="finance-row header"><div class="finance-cell">Критерий</div><div class="finance-cell">Жардам</div></div>
+      <div class="finance-row"><div class="finance-cell"><strong>Негизги сумма</strong><br>Ар бир алуучу</div><div class="finance-cell highlight">100 000 – 500 000 сом</div></div>
+      <div class="finance-row"><div class="finance-cell"><strong>Көп балалуу</strong><br>3+ бала</div><div class="finance-cell highlight">Кошумча үстөк</div></div>
+      <div class="finance-row"><div class="finance-cell"><strong>Алыскы аймактар</strong><br>Нарын, Баткен, Талас</div><div class="finance-cell highlight">Жогорулатылган</div></div>
+      <div class="finance-row"><div class="finance-cell"><strong>Майыптыгы барлар</strong><br>Жекелештирилген план</div><div class="finance-cell highlight">Атайын эсеп</div></div>
+      <div class="finance-row"><div class="finance-cell"><strong>Максималдуу</strong><br>Инвестициялык этап</div><div class="finance-cell" style="color:#be8c4b; font-size:22px;">20 млн сом</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="container process-section" id="process">
+  <div class="process-left">
+    <div class="process-label">Кантип кайрылуу керек?</div>
+    <h2 class="process-title">Жөнөкөй жана акысыз процесс</h2>
+    <p class="process-intro">Арыздан акчага чейин — ачык, адил, бюрократиясыз.</p>
+    <ul class="process-steps-list" style="list-style:none;">
+      <li class="process-step-item"><span class="step-num">01</span><div><h4 class="step-info-title">Арыз берүү</h4><p class="step-info-body">Социалдык тейлөө борборлору же e-Social порталы.</p></div></li>
+      <li class="process-step-item"><span class="step-num">02</span><div><h4 class="step-info-title">Максаттуу текшерүү</h4><p class="step-info-body">Адистер чыныгы муктаждыкты текшерет.</p></div></li>
+      <li class="process-step-item"><span class="step-num">03</span><div><h4 class="step-info-title">Чечим кабыл алуу</h4><p class="step-info-body">15 жумушчу күн ичинде жыйынтык.</p></div></li>
+    </ul>
+  </div>
+  <div class="process-right fade-up">
+    <h3 class="process-right-title">Кантип баштоо керек?</h3>
+    <div class="process-right-sub">Байланыш жана ресурстар</div>
+    <a href="#" class="cta-item"><span class="cta-arrow">→</span><div><span class="cta-text-title">e-Social порталы</span><span class="cta-text-sub">Онлайн арыз</span></div></a>
+    <a href="#" class="cta-item"><span class="cta-arrow">→</span><div><span class="cta-text-title">Жакынкы борбор</span><span class="cta-text-sub">Социалдык тейлөө</span></div></a>
+    <a href="#" class="cta-item"><span class="cta-arrow">→</span><div><span class="cta-text-title">Суроолор/Жооптор</span><span class="cta-text-sub">FAQ</span></div></a>
+    <div class="deadline-box">
+      <svg width="22" height="22" viewBox="0 0 24 24" stroke="var(--gold-leaf)" fill="none"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <div class="deadline-text"><strong>Арыздар дайыма кабыл алынат</strong>Чечим 15 жумушчу күн ичинде</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-top-row">
+      <div class="un-logo-zone">
+        <div class="un-logo-box"><svg viewBox="0 0 100 100" fill="none" stroke="#7f8595" stroke-width="4"><circle cx="50" cy="50" r="43"/><ellipse cx="50" cy="50" rx="25" ry="43"/><line x1="7" y1="50" x2="93" y2="50"/></svg></div>
+        <div class="un-logo-hint">БУУ өнөктөш</div>
+      </div>
+      <div class="footer-brand"><span class="footer-logo-text"> <img src="téléchargement.jpeg" alt=""><br>ҮКУП</span><p>КР менен БУУнун биргелешкен демилгеси. Социалдык туруктуулук.</p></div>
+      <div class="footer-col"><div class="footer-col-title">Программа</div><a href="#">Жөнүндө</a><a href="#">Алуучулар</a><a href="#">Каржылоо</a><a href="#">Жол картасы</a></div>
+      <div class="footer-col"><div class="footer-col-title">Байланыш</div><a href="#">e-Social</a><a href="#">Борборлор</a><a href="#">БУУ Кыргызстан</a></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 ҮКУП — Эмгек жана Социалдык Камсыздоо Министрлиги</p><div class="footer-flags">🇰🇬 🌐</div></div>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(entries => entries.forEach(e => e.isIntersecting && e.target.classList.add('visible')), { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 130) current = s.id; });
+    navLinks.forEach(a => { a.classList.remove('active'); if (a.getAttribute('href') === '#' + current) a.classList.add('active'); });
+  });
+</script>
+</body>
+</html>
